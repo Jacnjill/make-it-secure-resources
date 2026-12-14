@@ -1,0 +1,27 @@
+{% comment %}
+  "Want to go further?" next-step block, shown at the bottom of every hub page
+  (included from _layouts/default.html, so build.py runs cannot remove it).
+  Each link carries data-goatcounter-click, so GoatCounter's count.js records a
+  named event "next-step: <newsletter|payhip|consultation> / <page slug>".
+  Cookie-free, like the rest of the GoatCounter setup.
+{% endcomment %}
+{% assign ns_slug = page.path | split: '/' | last | split: '.' | first %}
+{% if ns_slug == 'index' or ns_slug == '' %}{% assign ns_slug = 'index' %}{% endif %}
+<style>
+  .next-step { margin: 2.5em 0 0.5em; padding: 1.1em 1.3em 1em; background: #0b1f3a; color: #f4f1e8;
+               border-top: 4px solid #c9a227; border-radius: 6px; }
+  .next-step h2 { margin: 0 0 0.5em; padding: 0; border: 0; color: #d4af37; font-size: 1.25em; }
+  .next-step ul { margin: 0; padding-left: 1.2em; }
+  .next-step li { margin: 0.35em 0; line-height: 1.45; }
+  .next-step a { color: #f0d27a; font-weight: 600; text-decoration: underline; }
+  .next-step a:hover, .next-step a:focus { color: #ffffff; }
+  .next-step .next-step-note { margin: 0.8em 0 0; font-size: 0.85em; color: #c9c3b2; }
+</style>
+<aside class="next-step" aria-labelledby="next-step-heading" data-page-slug="{{ ns_slug }}">
+  <h2 id="next-step-heading">Want to go further?</h2>
+  <ul>
+    <li><a href="https://www.linkedin.com/newsletters/7538201546216341504/" data-goatcounter-click="next-step: newsletter / {{ ns_slug }}" data-goatcounter-title="Next step: subscribe to Make IT Secure Briefing ({{ ns_slug }})">Subscribe to Make IT Secure Briefing</a>, Raja Ali's fortnightly LinkedIn newsletter on practical security.</li>
+    <li><a href="https://payhip.com/JCyberForceToolkits" data-goatcounter-click="next-step: payhip / {{ ns_slug }}" data-goatcounter-title="Next step: Cyber Toolkits on Payhip ({{ ns_slug }})">Browse the Cyber Toolkits on Payhip</a>, ready-made templates for building and running your security programme.</li>
+    <li>Every toolkit purchase comes with a <a href="https://payhip.com/JCyberForceToolkits" data-goatcounter-click="next-step: consultation / {{ ns_slug }}" data-goatcounter-title="Next step: free 45-minute consultation ({{ ns_slug }})">free 45-minute consultation</a> with Raja Ali.</li>
+  </ul>
+</aside>
