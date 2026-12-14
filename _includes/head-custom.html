@@ -1,0 +1,28 @@
+{% comment %}
+  Custom head snippets for the jekyll-theme-minimal layout.
+  GoatCounter: cookie-free, anonymous visit counts (account: makeitsecure).
+  Outbound clicks on source links are sent as GoatCounter events.
+{% endcomment %}
+<script data-goatcounter="https://makeitsecure.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    var a = t && t.closest ? t.closest('a[href]') : null;
+    if (!a) return;
+    var u;
+    try { u = new URL(a.href, location.href); } catch (err) { return; }
+    if (u.protocol !== 'http:' && u.protocol !== 'https:') return;
+    if (u.host === location.host) return;
+    if (window.goatcounter && typeof window.goatcounter.count === 'function') {
+      try {
+        window.goatcounter.count({
+          path: 'click: ' + u.href,
+          title: document.title + ' \u2192 ' + (a.textContent || '').trim().replace(/\s+/g, ' '),
+          event: true
+        });
+      } catch (err) {}
+    }
+  }, true);
+})();
+</script>
